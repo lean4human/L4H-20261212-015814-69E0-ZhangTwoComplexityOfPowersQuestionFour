@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive even integer $n$, let $\\|n\\|_2$ be the minimum number of occurrences of the constant $2$ in an expression for $n$ using only addition, multiplication, and parentheses.",
+      "id": "expression-and-count",
+      "lean_fragment": "inductive ZhangTwoComplexityRepresentation : ℕ → ℕ → Prop where\n  | two : ZhangTwoComplexityRepresentation 2 1\n  | add {a b i j : ℕ} :\n      ZhangTwoComplexityRepresentation a i →\n      ZhangTwoComplexityRepresentation b j →\n      ZhangTwoComplexityRepresentation (a + b) (i + j)\n  | mul {a b i j : ℕ} :\n      ZhangTwoComplexityRepresentation a i →\n      ZhangTwoComplexityRepresentation b j →\n      ZhangTwoComplexityRepresentation (a * b) (i + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $m,u,r$ are integers with $m\\ge 0$, $u\\ge 2$, and $r\\ge 1$.",
+      "id": "universal-domain",
+      "lean_fragment": "  ∀ (m u r : ℕ), 2 ≤ u → 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every choice of the indicated integers?\n\n$$\\left\\|2^m\\cdot(2^u+2)^r\\right\\|_2=m+(u+1)r$$",
+      "id": "exact-minimum",
+      "lean_fragment": "    IsLeast { count : ℕ | ZhangTwoComplexityRepresentation (2 ^ m * (2 ^ u + 2) ^ r) count }\n      (m + (u + 1) * r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fa8b5e6b20c327ee20ec925edb3d235be6525d3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the value and number of twos in each allowed expression. It identifies the proposed count as the least attainable count for every base exponent, positive power, and nonnegative shift in the question.",
+      "credit": "Pengcheng Zhang introduced the complexity and posed Question Four in The Two-Complexity of Even Positive Integers. His Theorem Two gives exact values or bounds for small powers of six and ten.",
+      "motivation": "Zhang asks whether the pattern conjectured for powers of six and ten extends to every base obtained by adding two to a power of two whose exponent is at least two.",
+      "statement": "For a positive even integer $n$, let $\\|n\\|_2$ be the minimum number of occurrences of the constant $2$ in an expression for $n$ using only addition, multiplication, and parentheses.\n\nDoes the following equality hold for every choice of the indicated integers?\n\n$$\\left\\|2^m\\cdot(2^u+2)^r\\right\\|_2=m+(u+1)r$$",
+      "title": "Zhang’s Question Four on the two-complexity of powers"
+    },
+    "zh": {
+      "contribution": "形式化用归纳关系记录合法表达式的值和常数二的出现次数，并对原题允许的每组指数要求指定次数可达到，且是所有可达到次数中的最小值。",
+      "credit": "Pengcheng Zhang在二〇二四年的《正偶数的二复杂度》中定义了这一复杂度并提出第四问。他在定理二给出了底数为六和十的若干小指数情形的精确值或上下界。",
+      "motivation": "Pengcheng Zhang从底数为六和十的猜想出发，追问把二的幂加二作为底数时，同样的复杂度规律是否对所有至少为二的底数指数成立。",
+      "statement": "对正偶数 $n$，记 $\\|n\\|_2$ 为只用常数 $2$、加法、乘法和括号写出 $n$ 时，常数 $2$ 出现的最少次数。\n\n下列等式对满足假设的每组整数都成立吗？\n\n$$\\left\\|2^m\\cdot(2^u+2)^r\\right\\|_2=m+(u+1)r$$",
+      "title": "Zhang 关于幂的二复杂度的第四问"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015814-69E0-ZhangTwoComplexityOfPowersQuestionFour",
+  "review_scope": {
+    "boundary_cases": "The shift zero omits the leading factor. The lowest base exponent gives six, and the lowest outer exponent allows a single copy of the base. All these cases remain in the universal quantifier.",
+    "correspondence": {
+      "conclusion": "The asserted least count is the shift plus the outer exponent times one more than the base exponent. The least-element predicate requires attainability as well as a lower bound on all attainable counts.",
+      "correspondence": "The same positive even integer occurs in the source formula and the value index in Lean. The base contains a power of two added to a literal two, and the outer power applies to the whole sum.",
+      "definitions": "Two-complexity minimizes the number of twos in an expression for a positive even integer. The constructors evaluate a single two and combine expressions by addition and multiplication while summing their leaf counts.",
+      "hypotheses": "The integer shift is nonnegative, the exponent inside the base is at least two, and the outer exponent is at least one. Natural quantification and the two explicit lower bounds give exactly these domains.",
+      "reviewer": "site-review-zVxTM1w9RUemNjkrK7RgTLxhuomM8NNnAkk2Tyvf5fY",
+      "scope": "The target covers the whole independently numbered Question Four. Conjecture Two covers the two special bases six and ten. Question Three asks separately about eventual stability after a shift that can depend on the starting value.",
+      "source_statement": "Question Four of Zhang’s paper asks whether the displayed equality holds for all three exponents in the stated ranges. The frozen target asserts the equality in the affirmative direction."
+    },
+    "dependencies": "Only Mathlib is imported. The relevant expression relation is defined in the frozen target. General eventual stability and the finite results for six and ten supply historical context for the question.",
+    "domains": "The given exponent ranges yield positive even values. Every expression constructed from twos by addition and multiplication also evaluates to a positive even integer.",
+    "nonvacuity": "The lower bounds are simultaneously met by shift zero, base exponent two, and outer exponent one. Positive even values in the full domain have representations by finite sums of twos.",
+    "preparer": "site-publication-0fa8b5e6b20c327ee20ec925edb3d235be6525d3",
+    "reviewer": "site-review-zVxTM1w9RUemNjkrK7RgTLxhuomM8NNnAkk2Tyvf5fY",
+    "source_sha256": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9",
+    "target_digest": "d17053239c2d1c103e78ee8fb71a720d5c482c9b09741877b269b1f32bda9b8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section Four, Further Questions, page ten, Question Four.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang defined two-complexity, stated the cases with bases six and ten in Conjecture Two, and proved exact values or bounds for small exponents in Theorem Two.",
+    "revision": "0fa8b5e6b20c327ee20ec925edb3d235be6525d3",
+    "sha256": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9"
+  },
+  "source_digest": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9",
+  "sources": {
+    "README.md": {
+      "sha256": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The value and number of twos in an expression built using addition and multiplication. -/\ninductive ZhangTwoComplexityRepresentation : ℕ → ℕ → Prop where\n  | two : ZhangTwoComplexityRepresentation 2 1\n  | add {a b i j : ℕ} :\n      ZhangTwoComplexityRepresentation a i →\n      ZhangTwoComplexityRepresentation b j →\n      ZhangTwoComplexityRepresentation (a + b) (i + j)\n  | mul {a b i j : ℕ} :\n      ZhangTwoComplexityRepresentation a i →\n      ZhangTwoComplexityRepresentation b j →\n      ZhangTwoComplexityRepresentation (a * b) (i + j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m u r : ℕ), 2 ≤ u → 1 ≤ r →\n    IsLeast { count : ℕ | ZhangTwoComplexityRepresentation (2 ^ m * (2 ^ u + 2) ^ r) count }\n      (m + (u + 1) * r)\n",
+    "state": "preparing",
+    "target_digest": "d17053239c2d1c103e78ee8fb71a720d5c482c9b09741877b269b1f32bda9b8b"
+  },
+  "target_id": "proposition"
+}
