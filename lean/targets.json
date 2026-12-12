@@ -24,6 +24,30 @@
           "value": "这道题检验把底数的最优表达式反复相乘，再乘以二的任意非负整数次幂，所得表达式是否始终达到二复杂度的最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "The shift zero omits the leading factor. The lowest base exponent gives six, and the lowest outer exponent allows a single copy of the base. All these cases remain in the universal quantifier.",
+        "correspondence": {
+          "conclusion": "The asserted least count is the shift plus the outer exponent times one more than the base exponent. The least-element predicate requires attainability as well as a lower bound on all attainable counts.",
+          "correspondence": "The same positive even integer occurs in the source formula and the value index in Lean. The base contains a power of two added to a literal two, and the outer power applies to the whole sum.",
+          "definitions": "Two-complexity minimizes the number of twos in an expression for a positive even integer. The constructors evaluate a single two and combine expressions by addition and multiplication while summing their leaf counts.",
+          "hypotheses": "The integer shift is nonnegative, the exponent inside the base is at least two, and the outer exponent is at least one. Natural quantification and the two explicit lower bounds give exactly these domains.",
+          "reviewer": "site-review-zVxTM1w9RUemNjkrK7RgTLxhuomM8NNnAkk2Tyvf5fY",
+          "scope": "The target covers the whole independently numbered Question Four. Conjecture Two covers the two special bases six and ten. Question Three asks separately about eventual stability after a shift that can depend on the starting value.",
+          "source_statement": "Question Four of Zhang’s paper asks whether the displayed equality holds for all three exponents in the stated ranges. The frozen target asserts the equality in the affirmative direction."
+        },
+        "dependencies": "Only Mathlib is imported. The relevant expression relation is defined in the frozen target. General eventual stability and the finite results for six and ten supply historical context for the question.",
+        "domains": "The given exponent ranges yield positive even values. Every expression constructed from twos by addition and multiplication also evaluates to a positive even integer.",
+        "evidence": {
+          "audit_sha256": "cbaf4109f9e166470b0a78fcd850ed4bff6e223d089d260701568834b27484d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e9dea651aa9a1427b6206d0b05055f6be1045ffc178348d6d08b015e85d402c"
+        },
+        "nonvacuity": "The lower bounds are simultaneously met by shift zero, base exponent two, and outer exponent one. Positive even values in the full domain have representations by finite sums of twos.",
+        "preparer": "site-publication-0fa8b5e6b20c327ee20ec925edb3d235be6525d3",
+        "reviewer": "site-review-zVxTM1w9RUemNjkrK7RgTLxhuomM8NNnAkk2Tyvf5fY",
+        "source_sha256": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9",
+        "target_digest": "d17053239c2d1c103e78ee8fb71a720d5c482c9b09741877b269b1f32bda9b8b"
+      },
       "source": {
         "authors": [
           "Pengcheng Zhang"
@@ -34,7 +58,7 @@
         "revision": "0fa8b5e6b20c327ee20ec925edb3d235be6525d3",
         "sha256": "eb12a87a6ba52e2e5622051b156acd20e1bd2ae4ab4e8fd2fc118f06736b04e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d17053239c2d1c103e78ee8fb71a720d5c482c9b09741877b269b1f32bda9b8b"
     }
   }
